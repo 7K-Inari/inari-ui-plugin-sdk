@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.1.11](https://github.com/7K-Inari/inari-ui-plugin-sdk/compare/ui-plugin-sdk-v0.1.10...ui-plugin-sdk-v0.1.11) (2026-12-16)
+
+
+### Miscellaneous Chores
+
+* **deps:** update all non-major dependencies ([#101](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/101)) ([aca8412](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/aca8412ddf5c08381005812542de6ed7607efbb9))
+* **deps:** update all non-major dependencies ([#102](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/102)) ([b358bdc](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/b358bdceae2d6fff01acb23b0565ca8c7c6ad872))
+* **deps:** update all non-major dependencies ([#98](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/98)) ([ca7cf7d](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/ca7cf7dc4d32b9a2af533f26f02c3ca6e84ecdd9))
+* **deps:** update dependency eslint to v10.17.0 ([#100](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/100)) ([80024c9](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/80024c9fdab367f14d72bb883b0de49511b04371))
+* **deps:** update dependency jsdom to v31.2.0 ([#99](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/99)) ([6ce5bf5](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/6ce5bf524dad7e1b34b3a3e66dfeef71f267d5b7))
+* **deps:** update dependency react-router-dom to v7.18.8 ([#104](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/104)) ([d822cb9](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/d822cb9406374a87bcc9e43457f42562aa19cb1c))
+* **deps:** update dependency vite to v8.4.2 ([#94](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/94)) ([7936702](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/7936702688cf157cb013b4e0dc6e3a0f840ffb0d))
+* **deps:** update dependency vite to v8.4.4 ([#103](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/103)) ([5a165a5](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/5a165a57ff206feb4e8d5d9fd966a0cc7838a341))
+* **deps:** update googleapis/release-please-action digest to 21a2b05 ([#96](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/96)) ([e419edb](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/e419edbf83ffd3fed8231e5691d3cb898e0a2a53))
+* **deps:** update googleapis/release-please-action digest to 668c1de ([#97](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/97)) ([e247ee0](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/e247ee0e53786c58f51b01aa7e413f2176301f9c))
+
 ## [0.1.10](https://github.com/7K-Inari/inari-ui-plugin-sdk/compare/ui-plugin-sdk-v0.1.9...ui-plugin-sdk-v0.1.10) (2026-12-07)
 
 
