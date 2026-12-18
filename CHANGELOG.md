@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.12](https://github.com/7K-Inari/inari-ui-plugin-sdk/compare/ui-plugin-sdk-v0.1.11...ui-plugin-sdk-v0.1.12) (2026-12-18)
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency webpack to v5.114.0 ([#105](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/105)) ([33ce3b2](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/33ce3b28e67ba9596ff63de06dfcc12da767b4f1))
+* **deps:** update dependency webpack to v5.114.1 ([#109](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/109)) ([784aa09](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/784aa091144d1f934ff4bc99495ce9f977d88337))
+* **deps:** update googleapis/release-please-action digest to 27f1e90 ([#107](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/107)) ([935d50f](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/935d50f62a1ed080a0b6ef69a08f70c1837b738f))
+
 ## [0.1.11](https://github.com/7K-Inari/inari-ui-plugin-sdk/compare/ui-plugin-sdk-v0.1.10...ui-plugin-sdk-v0.1.11) (2026-12-16)
 
 
