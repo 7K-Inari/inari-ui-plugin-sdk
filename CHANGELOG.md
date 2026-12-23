@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.1.12](https://github.com/7K-Inari/inari-ui-plugin-sdk/compare/ui-plugin-sdk-v0.1.11...ui-plugin-sdk-v0.1.12) (2026-12-23)
+
+
+### Features
+
+* **contracts:** require UI extension declarations ([#114](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/114)) ([1bf9a18](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/1bf9a18d6cabbaf93c5b302233cddeba4d83a1dd))
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency @vitejs/plugin-react to v6.4.0 ([#113](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/113)) ([386a61c](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/386a61c8fa6ee7985f5b386f08903ca7dfcb5f9b))
+* **deps:** update dependency typescript-eslint to v8.77.0 ([#111](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/111)) ([c9dd644](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/c9dd6443763d787861cf58132b30277860d7eb90))
+* **deps:** update dependency vite to v8.4.5 ([#110](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/110)) ([2dfa3e1](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/2dfa3e195c16a9b28ec914237b0b692b77fb72e6))
+* **deps:** update dependency webpack to v5.114.0 ([#105](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/105)) ([33ce3b2](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/33ce3b28e67ba9596ff63de06dfcc12da767b4f1))
+* **deps:** update dependency webpack to v5.114.1 ([#109](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/109)) ([784aa09](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/784aa091144d1f934ff4bc99495ce9f977d88337))
+* **deps:** update dependency webpack to v5.114.2 ([#112](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/112)) ([0a1e6b6](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/0a1e6b61452b97794f14168049cef9e6d11b55e4))
+* **deps:** update googleapis/release-please-action digest to 27f1e90 ([#107](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/107)) ([935d50f](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/935d50f62a1ed080a0b6ef69a08f70c1837b738f))
+
 ## [0.1.11](https://github.com/7K-Inari/inari-ui-plugin-sdk/compare/ui-plugin-sdk-v0.1.10...ui-plugin-sdk-v0.1.11) (2026-12-16)
 
 
