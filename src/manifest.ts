@@ -19,8 +19,8 @@ const slotContributionSchema = z.object({
 
 const uiContractSchema = z
   .object({
-    sdk: z.string().min(1),
-    hostApi: z.string().min(1),
+    sdk: z.string().min(1).refine((value) => value.trim().length > 0, 'sdk must not be blank'),
+    hostApi: z.string().min(1).refine((value) => value.trim().length > 0, 'hostApi must not be blank'),
   })
   .passthrough();
 

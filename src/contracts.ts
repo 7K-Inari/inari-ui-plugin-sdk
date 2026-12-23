@@ -58,6 +58,7 @@ function requirements(input: CompatibilityOptions): CompatibilityRequirements {
 function validRequirements(required: CompatibilityRequirements): boolean {
   return (
     typeof required.sdkRange === 'string' &&
+    required.sdkRange.trim().length > 0 &&
     validRange(required.sdkRange) !== null &&
     Array.isArray(required.hostApis) &&
     required.hostApis.length > 0 &&
@@ -75,6 +76,7 @@ function validDeclaration(value: unknown): value is UIContractDeclaration {
     typeof value.hostApi === 'string' &&
     value.hostApi.trim().length > 0 &&
     typeof value.sdk === 'string' &&
+    value.sdk.trim().length > 0 &&
     validRange(value.sdk) !== null
   );
 }

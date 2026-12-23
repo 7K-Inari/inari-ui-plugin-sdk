@@ -49,6 +49,8 @@ describe('UI contract metadata', () => {
       { registry: { hostApi: 42, sdk: UI_PLUGIN_SDK_RANGE }, remote: v1 },
       { registry: v1, remote: { hostApi: UI_HOST_API_V1, sdk: 42 } },
       { registry: { hostApi: ' ', sdk: UI_PLUGIN_SDK_RANGE }, remote: v1 },
+      { registry: { ...v1, sdk: '' }, remote: v1 },
+      { registry: v1, remote: { ...v1, sdk: ' ' } },
       { registry: v1, remote: { ...v1, sdk: 'not-a-range' } },
     ]) {
       const result: UICompatibilityResult = evaluateUICompatibility(input);
@@ -59,6 +61,7 @@ describe('UI contract metadata', () => {
 
   it('rejects malformed host support configuration', () => {
     expect(evaluateUICompatibility({ registry: v1, remote: v1, supportedSdkRange: 'bad' }).reason).toBe('contract_malformed');
+    expect(evaluateUICompatibility({ registry: v1, remote: v1, supportedSdkRange: ' ' }).reason).toBe('contract_malformed');
     expect(evaluateUICompatibility({ registry: v1, remote: v1, supportedHostApis: [] }).reason).toBe('contract_malformed');
   });
 

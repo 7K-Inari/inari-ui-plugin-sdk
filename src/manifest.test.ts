@@ -51,7 +51,9 @@ describe('parseExtensionManifest', () => {
       { ui: { hostApi: 42, sdk: '^0.1.8' } },
       { ui: { hostApi: 'inari.ui.v1', sdk: 42 } },
       { ui: { hostApi: '', sdk: '^0.1.8' } },
+      { ui: { hostApi: ' ', sdk: '^0.1.8' } },
       { ui: { hostApi: 'inari.ui.v1', sdk: '' } },
+      { ui: { hostApi: 'inari.ui.v1', sdk: ' ' } },
     ]) {
       expect(() => parseExtensionManifest({ ...validManifest(), contracts })).toThrow();
     }
