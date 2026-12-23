@@ -45,11 +45,15 @@ describe('createExtension', () => {
         name: 'explicit',
         version: '0.1.0',
         kind: 'ui',
-        contracts: { ui: { hostApi: UI_HOST_API_V1, sdk: UI_PLUGIN_SDK_RANGE } },
+        contracts: { ui: { hostApi: UI_HOST_API_V1, sdk: UI_PLUGIN_SDK_RANGE, futureUiField: true } },
       },
       slots: [NavItemBlueprint({ name: 'n', title: 't', path: '/p' })],
     });
-    expect(ext.manifest.contracts.ui).toEqual({ hostApi: UI_HOST_API_V1, sdk: UI_PLUGIN_SDK_RANGE });
+    expect(ext.manifest.contracts.ui).toEqual({
+      hostApi: UI_HOST_API_V1,
+      sdk: UI_PLUGIN_SDK_RANGE,
+      futureUiField: true,
+    });
   });
 
   it('rejects contradictory explicit contract metadata', () => {
