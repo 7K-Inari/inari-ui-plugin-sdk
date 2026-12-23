@@ -1,10 +1,18 @@
 import { UI_HOST_API_V1, UI_PLUGIN_SDK_RANGE } from './contracts';
+import type { UIContractDeclaration } from './contracts';
 import type { ExtensionManifestInput } from './manifest';
 import { parseExtensionManifest } from './manifest';
 import type { AnySlotContribution, InariExtension } from './blueprints/types';
 
+export type CreateExtensionManifestInput = Omit<ExtensionManifestInput, 'slots' | 'contracts'> & {
+  contracts?: {
+    ui?: UIContractDeclaration;
+    [key: string]: unknown;
+  };
+};
+
 export interface CreateExtensionParams {
-  manifest: Omit<ExtensionManifestInput, 'slots'>;
+  manifest: CreateExtensionManifestInput;
   slots: AnySlotContribution[];
 }
 

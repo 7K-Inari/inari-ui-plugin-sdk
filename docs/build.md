@@ -14,7 +14,7 @@ Options:
 
 The command typechecks the entry graph through `ts-loader` and emits a production `remoteEntry.js` plus its required chunks. The exposed module is `./extension`; the webpack container is the same normalized name used by the console loader. `npm run typecheck` remains available as a separate project-wide check in the scaffold.
 
-`createExtension` stamps `manifest.contracts.ui` with the SDK's `hostApi` and supported `sdk` range. The host reads this metadata before exposing any slot. Explicit metadata must match the compiling SDK; contradictory values fail at authoring/build time. Keep the accompanying `extension.yaml` declaration in sync so registration and remote preflight agree.
+Every raw remote manifest requires `contracts.ui`. `createExtension` lets authoring code omit that duplicate metadata and stamps the compiling SDK's `hostApi` and supported `sdk` range before validation; explicit metadata must match exactly, and contradictory values fail at authoring/build time. Keep the accompanying `extension.yaml` declaration in sync so registration and remote preflight agree. The host requires compatible registry and remote declarations before exposing any slot; missing or malformed metadata never falls back to a legacy mount.
 
 ## Host-shared modules
 

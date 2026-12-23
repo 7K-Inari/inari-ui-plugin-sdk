@@ -26,7 +26,7 @@ const uiContractSchema = z
 
 const extensionContractsSchema = z
   .object({
-    ui: uiContractSchema.optional(),
+    ui: uiContractSchema,
   })
   .passthrough();
 
@@ -36,7 +36,7 @@ export const extensionManifestSchema = z.object({
   kind: z.literal('ui'),
   title: z.string().optional(),
   description: z.string().optional(),
-  contracts: extensionContractsSchema.optional(),
+  contracts: extensionContractsSchema,
   slots: z.array(slotContributionSchema).min(1),
 });
 

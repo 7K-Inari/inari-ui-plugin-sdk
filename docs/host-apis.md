@@ -1,6 +1,6 @@
 # Host APIs
 
-## Contract metadata and deprecation
+## Required contract metadata
 
 `inari.ui.v1` covers the six blueprint slot kinds, host APIs, invocation/token behavior, shared singletons, and design tokens. Declare it together with the compiled SDK range in `extension.yaml`:
 
@@ -12,9 +12,9 @@ spec:
       hostApi: "inari.ui.v1"
 ```
 
-`createExtension` stamps the same metadata into the remote manifest. During the initial optional phase, legacy remotes without metadata show a legacy warning. After the published minimum 90-day/two-stable-release window, missing declarations are rejected and incompatible remotes show required versions instead of mounting. Future UI majors use a published v1+v2 overlap; unknown additive v1 metadata remains forward-compatible.
+Raw manifests must contain `contracts` and `contracts.ui`. `createExtension` retains an authoring convenience: it stamps the compiling SDK's metadata when omitted and rejects contradictory explicit values before schema validation completes.
 
-# Host APIs
+The host uses `evaluateUIRegistryCompatibility` for the pre-download registry check, without inventing remote metadata, and `evaluateUICompatibility` for the final registry+remote mount decision. Missing either declaration is `contract_required`; malformed values, unsupported versions, and registry/remote disagreement remain distinct incompatible results. No legacy warning-only mount remains. Future UI majors use a published v1+v2 overlap; unknown additive v1 metadata remains forward-compatible.
 
 ## Auth context
 
