@@ -19,14 +19,14 @@ const slotContributionSchema = z.object({
 
 const uiContractSchema = z
   .object({
-    sdk: z.string().min(1),
-    hostApi: z.string().min(1),
+    sdk: z.string().min(1).refine((value) => value.trim().length > 0, 'sdk must not be blank'),
+    hostApi: z.string().min(1).refine((value) => value.trim().length > 0, 'hostApi must not be blank'),
   })
   .passthrough();
 
 const extensionContractsSchema = z
   .object({
-    ui: uiContractSchema.optional(),
+    ui: uiContractSchema,
   })
   .passthrough();
 
@@ -36,7 +36,7 @@ export const extensionManifestSchema = z.object({
   kind: z.literal('ui'),
   title: z.string().optional(),
   description: z.string().optional(),
-  contracts: extensionContractsSchema.optional(),
+  contracts: extensionContractsSchema,
   slots: z.array(slotContributionSchema).min(1),
 });
 

@@ -1,6 +1,8 @@
 # inari-ui-plugin-sdk
 
-UI extensions declare `spec.contracts.ui.sdk` and `spec.contracts.ui.hostApi` in `extension.yaml`. `createExtension` stamps the same values into the remote manifest so the console can reject incompatible remotes before exposing slots. Legacy metadata is optional only during the documented deprecation window.
+UI extensions must declare `spec.contracts.ui.sdk` and `spec.contracts.ui.hostApi` in `extension.yaml`. Raw manifests missing `contracts` or `contracts.ui` are rejected. The `createExtension` authoring input may omit this duplicate metadata and stamps the compiling SDK's values into every emitted remote manifest; contradictory explicit values fail at authoring/build time.
+
+The console requires compatible registry and remote declarations before exposing slots. `evaluateUIRegistryCompatibility` provides only the pre-download registry check; `evaluateUICompatibility` remains the final registry+remote decision. Missing, malformed, unsupported, and mismatched declarations are incompatible—there is no legacy mount result.
 
 TypeScript SDK for Inari UI extensions: extension-point blueprints, host APIs, dev harness to run an extension standalone against a dev control plane (plan §6 #7, §5.8, §8.4).
 

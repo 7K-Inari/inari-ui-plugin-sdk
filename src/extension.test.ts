@@ -33,9 +33,26 @@ describe('createExtension', () => {
       'form-widget',
     ]);
     expect(ext.slots).toHaveLength(6);
-    expect(ext.manifest.contracts?.ui).toEqual({
+    expect(ext.manifest.contracts.ui).toEqual({
       hostApi: UI_HOST_API_V1,
       sdk: UI_PLUGIN_SDK_RANGE,
+    });
+  });
+
+  it('accepts explicit metadata matching the compiling SDK', () => {
+    const ext = createExtension({
+      manifest: {
+        name: 'explicit',
+        version: '0.1.0',
+        kind: 'ui',
+        contracts: { ui: { hostApi: UI_HOST_API_V1, sdk: UI_PLUGIN_SDK_RANGE, futureUiField: true } },
+      },
+      slots: [NavItemBlueprint({ name: 'n', title: 't', path: '/p' })],
+    });
+    expect(ext.manifest.contracts.ui).toEqual({
+      hostApi: UI_HOST_API_V1,
+      sdk: UI_PLUGIN_SDK_RANGE,
+      futureUiField: true,
     });
   });
 
@@ -51,6 +68,20 @@ describe('createExtension', () => {
         slots: [NavItemBlueprint({ name: 'n', title: 't', path: '/p' })],
       }),
     ).toThrow(/contract|hostApi/i);
+  });
+
+  it('rejects a contradictory explicit SDK range', () => {
+    expect(() =>
+      createExtension({
+        manifest: {
+          name: 'x',
+          version: '0.1.0',
+          kind: 'ui',
+          contracts: { ui: { hostApi: UI_HOST_API_V1, sdk: '>=2.0.0' } },
+        },
+        slots: [NavItemBlueprint({ name: 'n', title: 't', path: '/p' })],
+      }),
+    ).toThrow(/contract|sdk/i);
   });
 
   it('rejects an invalid manifest', () => {

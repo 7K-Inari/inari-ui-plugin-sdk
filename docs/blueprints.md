@@ -27,4 +27,4 @@ export default createExtension({
 
 ## Manifest validation
 
-`createExtension` derives the manifest `slots` array from the contributions and validates the whole manifest with zod (`parseExtensionManifest` is exported for the host/backend registry). Rules: kebab-case `name`, `version`, `kind: 'ui'`, at least one slot, slot kinds restricted to the six above.
+`createExtension` derives the manifest `slots` array from the contributions and validates the whole manifest with zod (`parseExtensionManifest` is exported for the host/backend registry). Rules: kebab-case `name`, `version`, `kind: 'ui'`, at least one slot, slot kinds restricted to the six above, and required `contracts.ui` metadata with string `hostApi` and `sdk` fields. Raw parsers reject missing declarations. Authoring code may omit them only through `createExtension`, which stamps the compiling SDK's values and rejects contradictory explicit values; additive contract fields remain forward-compatible.

@@ -13,65 +13,144 @@ export type UICompatibilityReason =
   | 'contract_required'
   | 'contract_malformed'
   | 'contract_unsupported'
-  | 'declaration_mismatch'
-  | 'legacy';
+  | 'declaration_mismatch';
 
-export interface UICompatibilityResult {
-  status: 'compatible' | 'legacy' | 'incompatible';
-  reason?: UICompatibilityReason;
-  required: { hostApis: readonly string[]; sdkRange: string };
-  actual: { registry?: UIContractDeclaration; remote?: UIContractDeclaration };
+interface CompatibilityRequirements {
+  hostApis: readonly string[];
+  sdkRange: string;
 }
 
-export interface UICompatibilityInput {
+interface CompatibilityActual {
   registry?: UIContractDeclaration;
   remote?: UIContractDeclaration;
+}
+
+interface UICompatibilityBase {
+  required: CompatibilityRequirements;
+  actual: CompatibilityActual;
+}
+
+export type UICompatibilityResult =
+  | (UICompatibilityBase & { status: 'compatible'; reason?: undefined })
+  | (UICompatibilityBase & { status: 'incompatible'; reason: UICompatibilityReason });
+
+export interface UICompatibilityInput {
+  registry?: unknown;
+  remote?: unknown;
   supportedHostApis?: readonly string[];
   supportedSdkRange?: string;
-  requireContracts?: boolean;
 }
 
-function validDeclaration(value: UIContractDeclaration): boolean {
-  return value.hostApi.trim().length > 0 && validRange(value.sdk) !== null;
-}
+export type UIRegistryCompatibilityInput = Pick<
+  UICompatibilityInput,
+  'registry' | 'supportedHostApis' | 'supportedSdkRange'
+>;
 
-export function evaluateUICompatibility(input: UICompatibilityInput): UICompatibilityResult {
-  const required = {
+type CompatibilityOptions = Pick<UICompatibilityInput, 'supportedHostApis' | 'supportedSdkRange'>;
+
+function requirements(input: CompatibilityOptions): CompatibilityRequirements {
+  return {
     hostApis: input.supportedHostApis ?? SUPPORTED_UI_HOST_APIS,
     sdkRange: input.supportedSdkRange ?? UI_PLUGIN_SDK_RANGE,
   };
-  const actual = { registry: input.registry, remote: input.remote };
-  const result = (status: UICompatibilityResult['status'], reason?: UICompatibilityReason): UICompatibilityResult => ({
-    status,
-    reason,
-    required,
-    actual,
-  });
+}
 
-  if (validRange(required.sdkRange) === null || required.hostApis.length === 0) {
-    return result('incompatible', 'contract_malformed');
+function validRequirements(required: CompatibilityRequirements): boolean {
+  return (
+    typeof required.sdkRange === 'string' &&
+    required.sdkRange.trim().length > 0 &&
+    validRange(required.sdkRange) !== null &&
+    Array.isArray(required.hostApis) &&
+    required.hostApis.length > 0 &&
+    required.hostApis.every((hostApi) => typeof hostApi === 'string' && hostApi.trim().length > 0)
+  );
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function validDeclaration(value: unknown): value is UIContractDeclaration {
+  return (
+    isRecord(value) &&
+    typeof value.hostApi === 'string' &&
+    value.hostApi.trim().length > 0 &&
+    typeof value.sdk === 'string' &&
+    value.sdk.trim().length > 0 &&
+    validRange(value.sdk) !== null
+  );
+}
+
+function declaration(value: unknown): UIContractDeclaration | undefined {
+  return validDeclaration(value) ? value : undefined;
+}
+
+function supported(declarationValue: UIContractDeclaration, required: CompatibilityRequirements): boolean {
+  return (
+    required.hostApis.includes(declarationValue.hostApi) &&
+    intersects(declarationValue.sdk, required.sdkRange)
+  );
+}
+
+function compatible(
+  required: CompatibilityRequirements,
+  actual: CompatibilityActual,
+): UICompatibilityResult {
+  return { status: 'compatible', required, actual };
+}
+
+function incompatible(
+  required: CompatibilityRequirements,
+  actual: CompatibilityActual,
+  reason: UICompatibilityReason,
+): UICompatibilityResult {
+  return { status: 'incompatible', reason, required, actual };
+}
+
+export function evaluateUICompatibility(input: UICompatibilityInput): UICompatibilityResult {
+  const required = requirements(input);
+  const registry = declaration(input.registry);
+  const remote = declaration(input.remote);
+  const actual = { registry, remote };
+
+  if (!validRequirements(required)) {
+    return incompatible(required, actual, 'contract_malformed');
   }
-  for (const declaration of [actual.registry, actual.remote]) {
-    if (declaration && !validDeclaration(declaration)) {
-      return result('incompatible', 'contract_malformed');
-    }
+  if (input.registry == null || input.remote == null) {
+    return incompatible(required, actual, 'contract_required');
   }
-  if (actual.registry && actual.remote) {
-    if (actual.registry.hostApi !== actual.remote.hostApi || !intersects(actual.registry.sdk, actual.remote.sdk)) {
-      return result('incompatible', 'declaration_mismatch');
-    }
+  if (!registry || !remote) {
+    return incompatible(required, actual, 'contract_malformed');
   }
-  for (const declaration of [actual.registry, actual.remote]) {
-    if (!declaration) continue;
-    if (!required.hostApis.includes(declaration.hostApi) || !intersects(declaration.sdk, required.sdkRange)) {
-      return result('incompatible', 'contract_unsupported');
-    }
+  if (registry.hostApi !== remote.hostApi || !intersects(registry.sdk, remote.sdk)) {
+    return incompatible(required, actual, 'declaration_mismatch');
   }
-  if (input.requireContracts && (!actual.registry || !actual.remote)) {
-    return result('incompatible', 'contract_required');
+  if (!supported(registry, required) || !supported(remote, required)) {
+    return incompatible(required, actual, 'contract_unsupported');
   }
-  if (!actual.registry || !actual.remote) {
-    return result('legacy', 'legacy');
+  return compatible(required, actual);
+}
+
+// Registry preflight is only the pre-download support check. The full
+// registry+remote evaluator remains the final mount decision.
+export function evaluateUIRegistryCompatibility(
+  input: UIRegistryCompatibilityInput,
+): UICompatibilityResult {
+  const required = requirements(input);
+  const registry = declaration(input.registry);
+  const actual = { registry };
+
+  if (!validRequirements(required)) {
+    return incompatible(required, actual, 'contract_malformed');
   }
-  return result('compatible');
+  if (input.registry == null) {
+    return incompatible(required, actual, 'contract_required');
+  }
+  if (!registry) {
+    return incompatible(required, actual, 'contract_malformed');
+  }
+  if (!supported(registry, required)) {
+    return incompatible(required, actual, 'contract_unsupported');
+  }
+  return compatible(required, actual);
 }

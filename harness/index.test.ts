@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { fileURLToPath } from 'node:url';
 import { startDevHarness } from './index';
+import exampleExtension from '../examples/example-extension';
+import { UI_HOST_API_V1, UI_PLUGIN_SDK_RANGE } from '../src/contracts';
 
 const exampleEntry = fileURLToPath(new URL('../examples/example-extension.ts', import.meta.url));
 
 describe('startDevHarness', () => {
-  it('serves the shell with injected config and the extension module', async () => {
+  it('serves the shell with injected config and the declared extension module', async () => {
+    expect(exampleExtension.manifest.contracts.ui).toEqual({ hostApi: UI_HOST_API_V1, sdk: UI_PLUGIN_SDK_RANGE });
     const harness = await startDevHarness({ extensionEntry: exampleEntry, port: 0, apiPort: 0 });
     try {
       expect(harness.url).toMatch(/^http:\/\/localhost:\d+$/);

@@ -81,7 +81,13 @@ export default createExtension({
 `);
   writeFileSync(join(work, 'consumer-test.mjs'), `import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { ApiClient, SessionExpiredError, extensionContainerName } from '@7k-inari/ui-plugin-sdk';
+import { ApiClient, SessionExpiredError, extensionContainerName, createExtension, PageBlueprint, UI_HOST_API_V1, UI_PLUGIN_SDK_RANGE } from '@7k-inari/ui-plugin-sdk';
+
+const extension = createExtension({
+  manifest: { name: 'clean-consumer', version: '0.1.0', kind: 'ui' },
+  slots: [PageBlueprint({ name: 'clean-page', path: '/clean', component: () => null })],
+});
+assert.deepEqual(extension.manifest.contracts.ui, { hostApi: UI_HOST_API_V1, sdk: UI_PLUGIN_SDK_RANGE });
 
 const requests = [];
 const server = createServer((req, res) => {
