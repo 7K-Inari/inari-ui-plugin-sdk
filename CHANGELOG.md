@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.13](https://github.com/7K-Inari/inari-ui-plugin-sdk/compare/ui-plugin-sdk-v0.1.12...ui-plugin-sdk-v0.1.13) (2026-12-25)
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency vite to v8.4.6 ([#117](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/117)) ([70f03ef](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/70f03ef10b95466cb1e66bfeeb201cffb8e4008c))
+* **deps:** update dependency webpack to v5.114.3 ([#115](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/115)) ([29de2fb](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/29de2fb7f6ef759cdca6ffa653681dba8ee42173))
+* **deps:** update dependency webpack to v5.114.4 ([#118](https://github.com/7K-Inari/inari-ui-plugin-sdk/issues/118)) ([ac3c888](https://github.com/7K-Inari/inari-ui-plugin-sdk/commit/ac3c8889d4fc981e8303989f387bd55a0118158c))
+
 ## [0.1.12](https://github.com/7K-Inari/inari-ui-plugin-sdk/compare/ui-plugin-sdk-v0.1.11...ui-plugin-sdk-v0.1.12) (2026-12-23)
 
 
